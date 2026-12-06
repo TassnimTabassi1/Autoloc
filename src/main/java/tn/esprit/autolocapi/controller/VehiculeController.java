@@ -7,6 +7,7 @@ import lombok.Getter;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autolocapi.domain.Vehicule;
 import tn.esprit.autolocapi.service.IVehiculeService;
+import java.util.List;
 
 @RestController
 
@@ -49,5 +50,15 @@ public Vehicule modifierVehicule(@RequestBody Vehicule vehicule){
     @PutMapping("/desaffecterEquipement/{idVehicule}/{idEquipement}")
     public Vehicule desaffecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
         return vehiculeService.desaffecterEquipement(idVehicule, idEquipement);
+    }
+
+    @GetMapping("/byAgence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
+
+    @GetMapping("/countByAgence")
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeService.countVehiculesByAgence();
     }
 }

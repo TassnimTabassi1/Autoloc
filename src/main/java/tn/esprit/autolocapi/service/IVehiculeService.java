@@ -13,4 +13,7 @@ public interface IVehiculeService {
 
     public Vehicule affecterEquipement(Long idVehicule, Long idEquipement);
     public Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement);
+
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
+    List<Object[]> countVehiculesByAgence();
 }

@@ -9,4 +9,7 @@ public interface IReservationService {
     Reservation getReservationById(Long id);
     List<Reservation> getAllReservation();
     void supprimerReservationById(Long id);
+
+    List<Reservation> getReservationsByClient(Long idClient);
+    List<Object[]> countReservationsByClient();
 }
