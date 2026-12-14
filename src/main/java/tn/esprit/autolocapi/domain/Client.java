@@ -28,13 +28,13 @@ public class Client {
     @Column(nullable = false, length = 50)
     private String prenom;
 
-    @Column(nullable = false, unique = true, length = 100)
+    @Column(unique = true, length = 100)
     private String email;
 
-    @Column(nullable = false, length = 20)
+    @Column(length = 20)
     private String telephone;
 
-    @Column(nullable = false, length = 30)
+    @Column(length = 30)
     private String numPermis;
 
     @Column(nullable = false)
@@ -43,4 +43,4 @@ public class Client {
     @JsonIgnore
     @OneToMany(mappedBy = "client", cascade = CascadeType.ALL)
     private List<Reservation> reservations = new ArrayList<>();
-}
+}
