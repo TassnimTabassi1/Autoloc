@@ -1,10 +1,13 @@
 package tn.esprit.autolocapi.service;
 
 import lombok.AllArgsConstructor;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import tn.esprit.autolocapi.domain.Agence;
 import tn.esprit.autolocapi.domain.Vehicule;
 import tn.esprit.autolocapi.repository.AgenceRepository;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Service
@@ -45,5 +48,16 @@ public class IAgenceServiceImp implements IAgenceService {
         }
         // cascade ALL : l'agence et ses vehicules sont enregistres ensemble
         return agenceRepository.save(agence);
+    }
+
+    // ===== TP Spring Scheduling =====
+
+    // Question 2 : s'execute 2 minutes (120000 ms) apres la fin de chaque execution
+    @Scheduled(fixedDelay = 120000)
+    public void suivreNombreAgences() {
+        List<Agence> agences = agenceRepository.findAll();
+        String date = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
+        System.out.println("[Suivi agences] " + date
+                + " - Nombre total d'agences : " + agences.size());
     }
 }
